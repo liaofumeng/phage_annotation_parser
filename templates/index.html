@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>噬菌体序列注释解析器</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="tool-panel">
+        <div class="title-row">
+          <div>
+            <h1>噬菌体序列注释解析器</h1>
+            <p class="subtitle">上传 GenBank、FASTA 或 DNA 文件，提取注释或序列信息，并导出 CSV。</p>
+          </div>
+          <span class="status-pill">Biopython</span>
+        </div>
+
+        <form class="upload-form" action="/parse" method="post" enctype="multipart/form-data">
+          <label class="file-picker">
+            <span class="file-icon">DNA</span>
+            <span>
+              <strong>选择序列或注释文件</strong>
+              <small>支持 .gb、.gbk、.gbff、.fasta、.fa、.fna、.ffn、.dna，最大 50 MB</small>
+            </span>
+            <input type="file" name="genbank_file" accept=".gb,.gbk,.gbff,.fasta,.fa,.fna,.ffn,.dna" required>
+          </label>
+          <button type="submit">解析并预览</button>
+        </form>
+
+        {% if error %}
+          <div class="alert">{{ error }}</div>
+        {% endif %}
+      </section>
+
+      {% if summary %}
+        <section class="summary-grid" aria-label="解析结果摘要">
+          <div>
+            <span>总记录</span>
+            <strong>{{ summary.total }}</strong>
+          </div>
+          <div>
+            <span>CDS</span>
+            <strong>{{ summary.CDS }}</strong>
+          </div>
+          <div>
+            <span>tRNA</span>
+            <strong>{{ summary.tRNA }}</strong>
+          </div>
+          <div>
+            <span>rRNA</span>
+            <strong>{{ summary.rRNA }}</strong>
+          </div>
+          <div>
+            <span>sequence</span>
+            <strong>{{ summary.sequence_record }}</strong>
+          </div>
+        </section>
+
+        <section class="result-header">
+          <div>
+            <h2>{{ filename }}</h2>
+            <p>下方预览前 30 行；点击按钮会下载 CSV，并在本机尝试用默认软件打开。</p>
+          </div>
+          <a class="download-button" href="{{ download_url }}" download="{{ output_name }}">下载 CSV</a>
+        </section>
+
+        <section class="table-wrap" aria-label="解析结果预览">
+          <table>
+            <thead>
+              <tr>
+                <th>feature_type</th>
+                <th>locus_tag</th>
+                <th>product</th>
+                <th>function_category</th>
+                <th>start</th>
+                <th>end</th>
+                <th>strand</th>
+                <th>aa_length</th>
+                <th>cds_gene_length</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for row in rows %}
+                <tr>
+                  <td>{{ row.feature_type }}</td>
+                  <td>{{ row.locus_tag }}</td>
+                  <td class="wide-cell">{{ row.product }}</td>
+                  <td>{{ row.function_category }}</td>
+                  <td>{{ row.start }}</td>
+                  <td>{{ row.end }}</td>
+                  <td>{{ row.strand }}</td>
+                  <td>{{ row.aa_length }}</td>
+                  <td>{{ row.cds_gene_length }}</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </section>
+      {% endif %}
+    </main>
+  </body>
+</html>

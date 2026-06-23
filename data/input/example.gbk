@@ -1,0 +1,51 @@
+LOCUS       MOCKPHAGE                1200 bp    DNA     linear   PHG 01-JAN-2026
+DEFINITION  Mock phage genome for testing phage_annotation_parser.
+ACCESSION   MOCK000001
+VERSION     MOCK000001.1
+KEYWORDS    .
+SOURCE      Mock bacteriophage
+  ORGANISM  Mock bacteriophage
+            Viruses; Duplodnaviria.
+FEATURES             Location/Qualifiers
+     source          1..1200
+                     /organism="Mock bacteriophage"
+                     /mol_type="genomic DNA"
+     CDS             100..399
+                     /locus_tag="MP_0001"
+                     /gene="terL"
+                     /product="terminase large subunit"
+                     /protein_id="MOCKPROT_0001"
+                     /translation="MAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                     /note="mock CDS feature for parser test"
+     tRNA            complement(500..575)
+                     /locus_tag="MP_tRNA_01"
+                     /gene="trnL"
+                     /product="tRNA-Leu"
+                     /note="mock tRNA feature"
+     rRNA            700..950
+                     /locus_tag="MP_rRNA_01"
+                     /gene="rrnS"
+                     /product="16S ribosomal RNA fragment"
+                     /note="mock rRNA feature"
+ORIGIN
+        1 atgcgtacgt acgtacgtac gtacgtacgt acgtacgtac gtacgtacgt acgtacgtac
+       61 gtacgtacgt acgtacgtac gtacgtacgt acgtacgtac gtacgtacgt acgtacgtac
+      121 gtacgtacgt acgtacgtac gtacgtacgt acgtacgtac gtacgtacgt acgtacgtac
+      181 gtacgtacgt acgtacgtac gtacgtacgt acgtacgtac gtacgtacgt acgtacgtac
+      241 gtacgtacgt acgtacgtac gtacgtacgt acgtacgtac gtacgtacgt acgtacgtac
+      301 gtacgtacgt acgtacgtac gtacgtacgt acgtacgtac gtacgtacgt acgtacgtac
+      361 gtacgtacgt acgtacgtac gtacgtacgt acgtacgtac gtacgtacgt acgtacgtac
+      421 gtacgtacgt acgtacgtac gtacgtacgt acgtacgtac gtacgtacgt acgtacgtac
+      481 gtacgtacgt acgtacgtac gtacgtacgt acgtacgtac gtacgtacgt acgtacgtac
+      541 gtacgtacgt acgtacgtac gtacgtacgt acgtacgtac gtacgtacgt acgtacgtac
+      601 gtacgtacgt acgtacgtac gtacgtacgt acgtacgtac gtacgtacgt acgtacgtac
+      661 gtacgtacgt acgtacgtac gtacgtacgt acgtacgtac gtacgtacgt acgtacgtac
+      721 gtacgtacgt acgtacgtac gtacgtacgt acgtacgtac gtacgtacgt acgtacgtac
+      781 gtacgtacgt acgtacgtac gtacgtacgt acgtacgtac gtacgtacgt acgtacgtac
+      841 gtacgtacgt acgtacgtac gtacgtacgt acgtacgtac gtacgtacgt acgtacgtac
+      901 gtacgtacgt acgtacgtac gtacgtacgt acgtacgtac gtacgtacgt acgtacgtac
+      961 gtacgtacgt acgtacgtac gtacgtacgt acgtacgtac gtacgtacgt acgtacgtac
+     1021 gtacgtacgt acgtacgtac gtacgtacgt acgtacgtac gtacgtacgt acgtacgtac
+     1081 gtacgtacgt acgtacgtac gtacgtacgt acgtacgtac gtacgtacgt acgtacgtac
+     1141 gtacgtacgt acgtacgtac gtacgtacgt acgtacgtac gtacgtacgt acgtacgtac
+//

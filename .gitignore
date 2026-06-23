@@ -1,0 +1,30 @@
+.venv/
+.venv313/
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Flask and local environment files
+.env
+.flaskenv
+instance/
+
+# Local editor settings
+.vscode/
+
+# Runtime uploads, generated CSV files, and logs
+data/uploads/
+data/output/
+data/web_results/
+data/*.csv
+data/*.html
+data/*.txt
+data/*.log
+
+# Keep input examples in version control
+!data/input/
+!data/input/**
+
+# Operating system files
+Thumbs.db
+.DS_Store
